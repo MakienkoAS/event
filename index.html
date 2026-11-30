@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Открытка</title>
+    <title>Приглашение</title>
     <style>
 		
 		/* Сброс стандартных отступов */
@@ -111,7 +111,7 @@
 		
 		/* Цвета блоков */
 		.block-1 {
-			background: #FFFFFF;
+			background: #fa85f4;
 		}
 		
 		.block-1 h3,
@@ -120,7 +120,7 @@
 		}
 		
 		.block-2 {
-			background: #800B0E;
+			background: #3603a0;
 		}
 		
 		.block-2 h3,
@@ -157,8 +157,8 @@
             display: block;
             width: 100%;
 			aspect-ratio: 5 / 1;
-            background: #FFFFFF;
-            color: black;
+            background: #fa85f4;
+            color: white;
             text-align: center;
             font-family: system-ui, -apple-system, sans-serif;
             font-size: 5cqw;
@@ -169,13 +169,66 @@
         }
         
         .calendar-btn:hover {
-            background: #a00f13;
+            background: #543713;
         }
 		
     </style>
 </head>
 <body>
     <div class="grid">
+		
+		<div class="item full-width block-2">
+			<div>
+				<h3 class="abs" style="left: 8%; top: 10%;">ПРИГЛАШЕНИЕ</h3>
+				<p class="abs" style="left: 8.5%; top: 33%;">НА ДЕНЬ РОЖДЕНИЯ</p>
+				<p class="abs" style="right: 10%; bottom: 10%;">ЗАМУРЛЫКАЕШЬСЯ</p>
+			</div>
+		</div>
+		
+		<div class="item square block-2">
+			<h3 class="abs" style="left: 10%; top: 10%;">15</h3>
+			<p class="abs" style="left: 11%; top: 33%;">ДЕКАБРЯ</p>
+		</div>
+		
+		<div class="item square block-1">
+			<h3 class="abs" style="left: 10%; top: 10%;">ДАТА</h3>
+			<p class="abs" style="left: 11%; top: 33%;">ПРИГЛАШЕНИЕ</p>
+		</div>
+		
+		<div class="item full-width block-1">
+			<img class="image-full" src="https://webcalypt.cloud/storage/memes/167310/20258/i5kwy86U5vDfKoBtQpk2gV4V99A5gQARgb7AL6H2uIByyqS9TPfHPYdR2ZuIkfmMSz7FGoW19XxPegW8IfX66F0elpGzbl6q1srTjiBldLIBI9Y3urcqx5UU1gTjXcHT.jpeg" alt="Описание">
+		</div>
+		
+		<div class="item full-width block-1">
+			<div>
+				<h3 class="abs" style="left: 8%; top: 10%;">DRESS-CODE</h3>
+				<p class="abs" style="left: 8.5%; top: 33%;">ТЕПЛАЯ ОДЕЖДА<br>А ТО ЗАМЕРЗНЕТЕ, ЗИМА ЖЕ</p>
+			</div>
+		</div>
+		
+		<div class="item square block-1">
+			<h3 class="abs" style="left: 10%; top: 10%;">ЖЛОБЫ</h3>
+			<p class="abs" style="left: 11%; top: 33%;">145</p>
+		</div>
+		
+		<div class="item square block-2">
+			<h3 class="abs" style="right: 10%; bottom: 25%;">МЕСТО</h3>
+			<p class="abs" style="right: 10%; bottom: 15%;">ВСТРЕЧИ</p>
+		</div>
+		
+		<div class="item square block-2">
+			<h3 class="abs" style="left: 10%; top: 10%;">ВРЕМЯ</h3>
+			<p class="abs" style="left: 11%; top: 33%;">ВСТРЕЧИ</p>
+		</div>
+		
+		<div class="item square block-1">
+			<h3 class="abs" style="right: 10%; bottom: 25%;">15:00</h3>
+			<p class="abs" style="right: 10%; bottom: 15%;">ПО МСК</p>
+		</div>
+		
+		<div class="item full-width music-widget">
+			<iframe frameborder="0" allow="clipboard-write" style="border:none;width:614px;height:244px;" width="614" height="244" src="https://music.yandex.ru/iframe/album/11727883/track/32540595">Слушайте <a href="https://music.yandex.ru/album/11727883/track/32540595?utm_source=web&utm_medium=copy_link">С днём рождения</a> — <a href="https://music.yandex.ru/artist/453098">Барбарики</a> на Яндекс Музыке</iframe>
+		</div>
 		
 		<div class="button-container">
             <button class="calendar-btn" id="addToCalendarBtn">
@@ -188,7 +241,7 @@
 <script>
 
     document.getElementById('addToCalendarBtn').addEventListener('click', function() {
-        const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Привет')}&details=${encodeURIComponent('А ты красотка')}&dates=20260610T180000/20260610T210000&location=${encodeURIComponent('Краснодар')}`;
+        const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Свидание')}&details=${encodeURIComponent('Приглашение на свидание')}&dates=20260717T090000/20260717T120000`;
         window.open(url, '_blank');
     });
 	
