@@ -200,7 +200,7 @@
 		</div>
 		
 		<div class="item square block-2">
-			<h3 class="abs" style="left: 10%; top: 10%;">15:30</h3>
+			<h3 class="abs" style="left: 10%; top: 10%;">15:45</h3>
 			<p class="abs" style="left: 11%; top: 33%;">ПО МСК</p>
 		</div>
 		
@@ -251,62 +251,9 @@
 	
 <script>
 document.getElementById('addToCalendarBtn').addEventListener('click', function () {
-    const isAndroid = /Android/i.test(navigator.userAgent);
-    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-    const hint = document.getElementById('calendarHint');
-
-    // ---------- 1. Android: пробуем intent, при неудаче — скачиваем .ics ----------
-    if (isAndroid) {
-        const startTime = new Date('2026-12-17T15:30:00+03:00').getTime();
-        const endTime = new Date('2026-12-17T16:30:00+03:00').getTime();
-
-        // Резервный URL: если intent не сработает, браузер вернётся сюда,
-        // и мы скачаем .ics через параметр fallback=ics
-        const fallbackUrl = window.location.pathname + '?fallback=ics';
-
-        const intentUrl = `intent://com.android.calendar/events#Intent;` +
-            `scheme=https;` +
-            `action=android.intent.action.INSERT;` +
-            `type=vnd.android.cursor.item/event;` +
-            `l.beginTime=${startTime};` +
-            `l.endTime=${endTime};` +
-            `S.title=День рождения;` +
-            `S.description=Приглашение на день рождения;` +
-            `S.eventLocation=Место встречи;` +
-            `S.browser_fallback_url=${encodeURIComponent(fallbackUrl)};` +
-            `end`;
-
-        hint.textContent = 'Пытаемся открыть календарь… Если ничего не произошло — файл будет скачан автоматически.';
-        hint.style.display = 'block';
-
-        // Пробуем открыть intent
-        window.location.href = intentUrl;
-        return;
-    }
-
-    // ---------- 2. iOS и десктоп: сразу скачиваем .ics ----------
-    downloadIcs();
-
-    if (isIOS) {
-        hint.textContent = 'Файл скачан. Откройте его в «Файлах» — iOS предложит добавить событие в Календарь.';
-    } else {
-        hint.textContent = 'Файл скачан. Откройте его — календарь предложит импортировать событие.';
-    }
-    hint.style.display = 'block';
-});
-
-// Если Android-браузер не смог открыть intent, он вернёт нас сюда с ?fallback=ics
-if (new URLSearchParams(window.location.search).get('fallback') === 'ics') {
-    const isAndroid = /Android/i.test(navigator.userAgent);
-    downloadIcs();
-    const hint = document.getElementById('calendarHint');
-    hint.textContent = 'Автоматически открыть календарь не удалось. Файл скачан — откройте его из «Загрузок» или панели уведомлений и выберите «Календарь».';
-    hint.style.display = 'block';
-}
-
-// ---------- Функция скачивания .ics ----------
-function downloadIcs() {
+    // --- 1. Формируем .ics ---
     const now = new Date();
+    // DTSTAMP в формате UTC: YYYYMMDDTHHMMSSZ
     const dtstamp = now.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
 
     const icsLines = [
@@ -318,21 +265,23 @@ function downloadIcs() {
         'BEGIN:VEVENT',
         'UID:' + Date.now() + '@birthday-invite',
         'DTSTAMP:' + dtstamp,
-        'DTSTART;TZID=Europe/Moscow:20261217T153000',
-        'DTEND;TZID=Europe/Moscow:20261217T163000',
+        'DTSTART;TZID=Europe/Moscow:20261217T151500',
+        'DTEND;TZID=Europe/Moscow:20261217T161500',
         'SUMMARY:День рождения',
         'DESCRIPTION:Приглашение на день рождения',
         'LOCATION:Место встречи',
         'BEGIN:VALARM',
         'TRIGGER:-PT30M',
         'ACTION:DISPLAY',
-        'DESCRIPTION:Напоминание: день рождения через 30 минут',
+        'DESCRIPTION:Напоминание: день рождения через один час',
         'END:VALARM',
         'END:VEVENT',
         'END:VCALENDAR'
     ];
 
     const icsContent = icsLines.join('\r\n');
+
+    // --- 2. Скачиваем файл ---
     const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -342,7 +291,21 @@ function downloadIcs() {
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-}
+
+    // --- 3. Показываем подсказку ---
+    const hint = document.getElementById('calendarHint');
+    const isAndroid = /Android/i.test(navigator.userAgent);
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    if (isAndroid) {
+        hint.textContent = 'Файл скачан. Откройте его из уведомлений или «Загрузок» и выберите Google Календарь.';
+    } else if (isIOS) {
+        hint.textContent = 'Файл скачан. Откройте его в «Файлах» — iOS предложит добавить событие в Календарь.';
+    } else {
+        hint.textContent = 'Файл скачан. Откройте его — календарь предложит импортировать событие.';
+    }
+    hint.style.display = 'block';
+});
 </script>
 </body>
 </html>
