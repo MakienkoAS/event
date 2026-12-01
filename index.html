@@ -230,24 +230,103 @@
 		</div>
 		
 		<div class="item full-width music-widget">
-			<iframe frameborderframe frameborder="0" allow="clipboard-write" style="border:none;width:100%;height:100%;" width="100%" height="240" width="614" height="244" src="https://music.yandex.ru/iframe/album/11727883/track/32540595">Слушайте <a href="https://music.yandex.ru/album/11727883/track/32540595?utm_source=web&utm_medium=copy_link">С днём рождения</a> — <a href="https://music.yandex.ru/artist/453098">Барбарики</a> на Яндекс Музыке</iframe>
+			<iframe frameborder="0" allow="clipboard-write" style="border:none;width:100%;height:100%;" width="100%" height="240" width="614" height="244" src="https://music.yandex.ru/iframe/album/11727883/track/32540595">Слушайте <a href="https://music.yandex.ru/album/11727883/track/32540595?utm_source=web&utm_medium=copy_link">С днём рождения</a> — <a href="https://music.yandex.ru/artist/453098">Барбарики</a> на Яндекс Музыке</iframe>
 		</div>
 		
 		<div class="button-container">
-            <button class="calendar-btn" id="addToCalendarBtn">
-                Добавить в календарь
-            </button>
-        </div>
+    			<button class="calendar-btn" id="addToCalendarBtn">
+        			Добавить в календарь
+    			</button>
+    			<p id="calendarHint" style="
+        			margin-top: 8px;
+        			font-size: 3.2cqw;
+        			color: #9A368A;
+        			text-align: center;
+        			line-height: 1.3;
+        			display: none;
+    			"></p>
+		</div>
 		
 	</div>
 	
 <script>
+document.getElementById('addToCalendarBtn').addEventListener('click', function () {
+    const isAndroid = /Android/i.test(navigator.userAgent);
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-    document.getElementById('addToCalendarBtn').addEventListener('click', function() {
-    	const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('День рождения')}&details=${encodeURIComponent('Приглашение на день рождения')}&dates=20261217T153000/20261217T163000`;
-    	window.open(url, '_blank');
-    });
-	
+    	if (isAndroid) {
+    	const startTime = new Date('2026-12-17T15:30:00+03:00').getTime();
+    	const endTime = new Date('2026-12-17T16:30:00+03:00').getTime();
+
+    	// Ключевые исправления: явно указываем scheme=content и используем корректный URI событий календаря
+    	const intentUrl = `intent://com.android.calendar/events#Intent;` +
+        	`scheme=content;` +
+        	`action=android.intent.action.INSERT;` +
+        	`type=vnd.android.cursor.item/event;` +
+        	`l.beginTime=${startTime};` +
+        	`l.endTime=${endTime};` +
+       		`S.title=День рождения;` +
+        	`S.description=Приглашение на день рождения;` +
+        	`S.eventLocation=Место встречи;` +
+        	`end`;
+
+    	window.location.href = intentUrl;
+    	// ... остальная часть подсказки
+	}
+
+        // Показываем подсказку
+        const hint = document.getElementById('calendarHint');
+        hint.textContent = 'Открываем календарь для добавления события...';
+        hint.style.display = 'block';
+        return;
+    	}
+
+    // Для iOS и десктопа оставляем скачивание .ics (ваш существующий код)
+    const now = new Date();
+    const dtstamp = now.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+
+    const icsLines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Birthday Invite//RU',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        'UID:' + Date.now() + '@birthday-invite',
+        'DTSTAMP:' + dtstamp,
+        'DTSTART;TZID=Europe/Moscow:20261217T153000',
+        'DTEND;TZID=Europe/Moscow:20261217T163000',
+        'SUMMARY:День рождения',
+        'DESCRIPTION:Приглашение на день рождения',
+        'LOCATION:Место встречи',
+        'BEGIN:VALARM',
+        'TRIGGER:-PT30M',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:Напоминание: день рождения через 30 минут',
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+    ];
+
+    const icsContent = icsLines.join('\r\n');
+    const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'den-rozhdeniya.ics';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+
+    const hint = document.getElementById('calendarHint');
+    if (isIOS) {
+        hint.textContent = 'Файл скачан. Откройте его в «Файлах» — iOS предложит добавить событие в Календарь.';
+    } else {
+        hint.textContent = 'Файл скачан. Откройте его — календарь предложит импортировать событие.';
+    }
+    hint.style.display = 'block';
+});
 </script>
 </body>
 </html>
