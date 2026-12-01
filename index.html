@@ -111,7 +111,7 @@
 		
 		/* Цвета блоков */
 		.block-1 {
-			background: #FFCCCC;
+			background: #F6BEED;
 		}
 		
 		.block-1 h3,
@@ -120,7 +120,7 @@
 		}
 		
 		.block-2 {
-			background: #CCCCFF;
+			background: #9A368A;
 		}
 		
 		.block-2 h3,
@@ -157,7 +157,7 @@
             display: block;
             width: 100%;
 			aspect-ratio: 5 / 1;
-            background: #FFCCCC;
+            background: #9A368A;
             color: white;
             text-align: center;
             font-family: system-ui, -apple-system, sans-serif;
@@ -177,7 +177,7 @@
 <body>
     <div class="grid">
 		
-		<div class="item full-width block-2">
+		<div class="item full-width block-1">
 			<div>
 				<h3 class="abs" style="left: 8%; top: 10%;">ПРИГЛАШЕНИЕ</h3>
 				<p class="abs" style="left: 8.5%; top: 33%;">НА ДЕНЬ РОЖДЕНИЯ</p>
@@ -189,34 +189,37 @@
 			<img class="image-full" src="https://webcalypt.cloud/storage/memes/167310/20258/i5kwy86U5vDfKoBtQpk2gV4V99A5gQARgb7AL6H2uIByyqS9TPfHPYdR2ZuIkfmMSz7FGoW19XxPegW8IfX66F0elpGzbl6q1srTjiBldLIBI9Y3urcqx5UU1gTjXcHT.jpeg" alt="Описание">
 		</div>
 		
-		<div class="item square block-2">
-			<h3 class="abs" style="left: 10%; top: 10%;">15</h3>
-			<p class="abs" style="left: 11%; top: 33%;">ДЕКАБРЯ</p>
-		</div>
-		
 		<div class="item square block-1">
 			<h3 class="abs" style="left: 10%; top: 10%;">ДАТА</h3>
-			<p class="abs" style="left: 11%; top: 33%;">ПРИГЛАШЕНИЕ</p>
-		</div>
-		
-		<div class="item square block-1">
-			<h3 class="abs" style="left: 10%; top: 10%;">ЖЛОБЫ</h3>
-			<p class="abs" style="left: 11%; top: 33%;">145</p>
-		</div>
-		
-		<div class="item square block-2">
-			<h3 class="abs" style="right: 10%; bottom: 25%;">МЕСТО</h3>
-			<p class="abs" style="right: 10%; bottom: 15%;">ВСТРЕЧИ</p>
-		</div>
-		
-		<div class="item square block-2">
-			<h3 class="abs" style="left: 10%; top: 10%;">ВРЕМЯ</h3>
 			<p class="abs" style="left: 11%; top: 33%;">ВСТРЕЧИ</p>
 		</div>
 		
+		<div class="item square block-2">
+			<h3 class="abs" style="right: 25%; bottom: 25%;">15</h3>
+			<p class="abs" style="right: 10%; bottom: 15%;">ДЕКАБРЯ</p>
+		</div>
+		
+		<div class="item square block-2">
+			<h3 class="abs" style="left: 10%; top: 10%;">15:30</h3>
+			<p class="abs" style="left: 11%; top: 33%;">ПО МСК</p>
+		</div>
+		
 		<div class="item square block-1">
-			<h3 class="abs" style="right: 10%; bottom: 25%;">15:00</h3>
-			<p class="abs" style="right: 10%; bottom: 15%;">ПО МСК</p>
+			<h3 class="abs" style="right: 10%; bottom: 25%;">ВРЕМЯ</h3>
+			<p class="abs" style="right: 10%; bottom: 15%;">ВСТРЕЧИ</p>
+		</div>
+		
+		<div class="item full-width block-2">
+    			<div style="position:relative;overflow:hidden;width:100%;height:100%;border-radius:10%/20%;">
+        			<iframe 
+            			src="https://yandex.ru/map-widget/v1/?um=constructor%3Af718d960c078ed96b669634ba761358fd2757d262ac19cd8ddf6e015e85983e2&source=constructor" 
+            			width="100%" 
+            			height="100%" 
+            			frameborder="0"
+            			allowfullscreen="true"
+            			style="display:block;">
+        			</iframe>
+    			</div>
 		</div>
 		
 		<div class="item full-width block-1">
@@ -241,8 +244,9 @@
 <script>
 
     document.getElementById('addToCalendarBtn').addEventListener('click', function() {
-        const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Свидание')}&details=${encodeURIComponent('Приглашение на свидание')}&dates=20260717T090000/20260717T120000`;
-        window.open(url, '_blank');
+    	const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('День рождения')}&details=${encodeURIComponent('Приглашение на день рождения')}&dates=20261217T153000/20261217T163000`;
+    	window.open(url, '_blank');
+	});
     });
 	
 </script>
